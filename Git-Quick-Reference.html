@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Quick Reference – Bolt iOS</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1d1d1f; background: #f5f5f7; padding: 40px 20px; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .subtitle { color: #6e6e73; font-size: 15px; margin-bottom: 40px; }
+  .card { background: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .card h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #1d1d1f; }
+  .card h3 { font-size: 15px; font-weight: 600; margin-top: 18px; margin-bottom: 8px; color: #424245; }
+  .card p { font-size: 15px; color: #424245; margin-bottom: 10px; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; background: #f0f0f3; padding: 2px 8px; border-radius: 6px; font-size: 13px; color: #1d1d1f; }
+  pre { background: #1d1d1f; color: #f0f0f3; padding: 16px 20px; border-radius: 10px; margin: 10px 0 16px 0; overflow-x: auto; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; }
+  pre .comment { color: #6e7681; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th { text-align: left; padding: 10px 12px; background: #f5f5f7; font-weight: 600; border-radius: 6px; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0f0f3; }
+  td:first-child { color: #424245; }
+  td code { font-size: 12.5px; }
+  .tip { background: #e8f5e9; border-left: 4px solid #34a853; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 14px; }
+  .warning { background: #fff3e0; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 14px; }
+  .tip strong, .warning strong { display: block; margin-bottom: 2px; }
+  .step-num { display: inline-block; width: 26px; height: 26px; background: #007aff; color: #fff; border-radius: 50%; text-align: center; line-height: 26px; font-size: 13px; font-weight: 700; margin-right: 8px; }
+  .workflow { background: #f0f4ff; border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+  .workflow p { margin-bottom: 8px; font-size: 14px; }
+  @media print { body { background: #fff; padding: 20px; } .card { box-shadow: none; border: 1px solid #e0e0e0; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Git Quick Reference</h1>
+<p class="subtitle">Bolt iOS repo &nbsp;·&nbsp; github.com/bolteu/ios-app &nbsp;·&nbsp; Main branch: <code>develop</code></p>
+
+<!-- UNDO -->
+<div class="card">
+  <h2>1. Undo / Remove Changes</h2>
+
+  <h3>Undo all modified files (back to last save)</h3>
+  <pre>git checkout .</pre>
+
+  <h3>Undo changes in one specific file</h3>
+  <pre>git checkout -- path/to/file.swift</pre>
+
+  <h3>Undo the last commit (keep file changes)</h3>
+  <pre>git reset HEAD~1</pre>
+  <p>Use <code>~2</code> for 2 commits back, <code>~3</code> for 3, etc.</p>
+
+  <h3>Nuclear option — reset to exactly what's on GitHub</h3>
+  <pre>git reset --hard origin/develop</pre>
+  <div class="warning"><strong>Warning</strong>This throws away ALL local changes and commits permanently.</div>
+</div>
+
+<!-- UPDATE -->
+<div class="card">
+  <h2>2. Update Your Local Clone</h2>
+  <p>Other engineers push changes constantly. Get the latest:</p>
+  <pre>git pull origin develop</pre>
+
+  <h3>If you have uncommitted changes</h3>
+  <pre><span class="comment"># Temporarily shelve your changes</span>
+git stash
+
+<span class="comment"># Get the latest</span>
+git pull origin develop
+
+<span class="comment"># Bring your changes back</span>
+git stash pop</pre>
+  <div class="tip"><strong>Tip</strong>Pull from develop at least once a day to stay up to date.</div>
+</div>
+
+<!-- BRANCH -->
+<div class="card">
+  <h2>3. Create a Branch (Your Own Workspace)</h2>
+  <p>A branch is a parallel copy of the code where you can experiment freely. The <code>develop</code> branch stays untouched.</p>
+  <pre><span class="comment"># Make sure you're on develop and up to date</span>
+git checkout develop
+git pull origin develop
+
+<span class="comment"># Create your branch and switch to it</span>
+git checkout -b adrian/my-experiment</pre>
+
+  <h3>Save your work on the branch</h3>
+  <pre><span class="comment"># Stage all changed files</span>
+git add .
+
+<span class="comment"># Save a snapshot with a description</span>
+git commit -m "Describe what you changed"</pre>
+</div>
+
+<!-- SWITCH -->
+<div class="card">
+  <h2>4. Switch Between Ideas (Branches)</h2>
+  <p>Each idea should be its own branch. They don't interfere with each other.</p>
+
+  <h3>Create multiple branches</h3>
+  <pre><span class="comment"># Always start new branches from develop</span>
+git checkout develop
+git checkout -b adrian/idea-one
+<span class="comment"># ... work, commit ...</span>
+
+git checkout develop
+git checkout -b adrian/idea-two
+<span class="comment"># ... work, commit ...</span></pre>
+
+  <h3>Switch between existing branches</h3>
+  <pre>git checkout adrian/idea-one      <span class="comment"># Switch to idea 1</span>
+git checkout adrian/idea-two      <span class="comment"># Switch to idea 2</span>
+git checkout develop              <span class="comment"># Back to main</span></pre>
+
+  <h3>See all your branches</h3>
+  <pre>git branch</pre>
+
+  <div class="warning"><strong>Important</strong>Always commit or stash your work before switching branches.</div>
+</div>
+
+<!-- PROPOSE -->
+<div class="card">
+  <h2>5. Propose Changes (Pull Request)</h2>
+
+  <h3>Step 1: Update your branch with latest develop</h3>
+  <pre>git checkout develop
+git pull origin develop
+git checkout adrian/my-experiment
+git merge develop</pre>
+
+  <h3>Step 2: Push your branch to GitHub</h3>
+  <pre>git push -u origin adrian/my-experiment</pre>
+
+  <h3>Step 3: Create a Pull Request</h3>
+  <pre>gh pr create --title "What I changed" --body "Description of what and why"</pre>
+  <p>Or go to <strong>github.com/bolteu/ios-app</strong> — GitHub shows a banner with a button to create a PR.</p>
+</div>
+
+<!-- REFERENCE TABLE -->
+<div class="card">
+  <h2>Quick Reference Table</h2>
+  <table>
+    <tr><th>I want to...</th><th>Command</th></tr>
+    <tr><td>See what branch I'm on</td><td><code>git branch</code></td></tr>
+    <tr><td>See what files I've changed</td><td><code>git status</code></td></tr>
+    <tr><td>Undo all unsaved changes</td><td><code>git checkout .</code></td></tr>
+    <tr><td>Save my work</td><td><code>git add .</code> then <code>git commit -m "msg"</code></td></tr>
+    <tr><td>Get latest from GitHub</td><td><code>git pull origin develop</code></td></tr>
+    <tr><td>Create a new branch</td><td><code>git checkout -b adrian/name</code></td></tr>
+    <tr><td>Switch to a branch</td><td><code>git checkout branch-name</code></td></tr>
+    <tr><td>Push branch to GitHub</td><td><code>git push -u origin branch-name</code></td></tr>
+    <tr><td>Create a Pull Request</td><td><code>gh pr create --title "title" --body "desc"</code></td></tr>
+  </table>
+</div>
+
+<!-- WORKFLOW -->
+<div class="card">
+  <h2>Typical Daily Workflow</h2>
+  <div class="workflow">
+    <p><span class="step-num">1</span> <code>git checkout develop</code> + <code>git pull origin develop</code> — start fresh</p>
+    <p><span class="step-num">2</span> <code>git checkout -b adrian/my-change</code> — create a branch</p>
+    <p><span class="step-num">3</span> Make your changes in the code</p>
+    <p><span class="step-num">4</span> <code>git add .</code> + <code>git commit -m "description"</code> — save</p>
+    <p><span class="step-num">5</span> <code>git push -u origin adrian/my-change</code> — upload</p>
+    <p><span class="step-num">6</span> Create a PR when ready for review</p>
+  </div>
+  <div class="warning"><strong>Golden Rule</strong>Never commit directly to <code>develop</code>. Always use a branch.</div>
+</div>
+
+</div>
+</body>
+</html>
